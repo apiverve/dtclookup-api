@@ -283,6 +283,7 @@ A real response from the DTC Lookup API:
     "manufacturerTitles": null,
     "vagCode": null,
     "failureType": null,
+    "j1939": null,
     "language": "en"
   }
 }

@@ -6,9 +6,9 @@ info:
     It returns the code's system and standard title, which warning light it
     turns on, and on paid plans the full description, likely causes ranked by
     likelihood, symptoms, repair difficulty, estimated cost and labor hours, and
-    related codes. Carmaker codes cover 41 makes, among them Toyota, Hyundai,
-    Honda, Peugeot and Land Rover, plus VW Group 5-digit VCDS codes such as
-    00532 and Tesla alert ids.
+    related codes. Carmaker codes cover 42 makes such as Toyota, Hyundai,
+    Peugeot and Land Rover, plus VW 5-digit VCDS codes (00532), BMW hex codes
+    (2A82), Tesla alerts and J1939 truck faults (SPN 110 FMI 0).
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -26,8 +26,9 @@ paths:
       summary: DTC Lookup
       description: >-
         Get the meaning, causes, symptoms and repair estimate for one OBD-II
-        diagnostic trouble code, or the carmaker title of a Volkswagen Group
-        5-digit fault code or a Tesla alert
+        diagnostic trouble code, the meaning of a J1939 truck fault (SPN and
+        FMI), or the carmaker title of a Volkswagen Group 5-digit code, a BMW
+        hex code, a Mercedes-Benz truck code or a Tesla alert
       operationId: dtclookup
       parameters:
         - name: code
@@ -39,8 +40,12 @@ paths:
             The OBD-II trouble code: P, B, C or U followed by four characters,
             for example P0301, U0100 or P2BAC. A VAG (VW, Audi, SEAT, Skoda,
             Cupra) 5-digit code is also accepted, for example 00532, or 16684
-            for P0300, and so is a Tesla alert id such as BMS_a001. A 2-digit
-            UDS failure type may follow the code, for example P0420-13
+            for P0300, and so are a BMW hex fault code such as 2A82 or 480A14
+            (with make=BMW, MINI or Rolls-Royce) a Mercedes-Benz truck code such
+            as 4642 (with make=Mercedes-Benz Trucks), a Tesla alert id such as
+            BMS_a001, and a J1939 fault as SPN 110 FMI 0, 110-0, 110/0 or SPN
+            110. A 2-digit UDS failure type may follow the code, for example
+            P0420-13
           example: P0301
         - name: make
           in: query
@@ -51,8 +56,9 @@ paths:
             The vehicle make, for carmaker-specific codes, for example Ford,
             Chevrolet, Toyota, Hyundai, Peugeot or Land Rover. Brands that share
             a code list answer from it, so Audi, SEAT and Skoda use the
-            Volkswagen list , Lexus uses Toyota's, Kia uses Hyundai's and
-            Citroën and DS use Peugeot's
+            Volkswagen list , Lexus uses Toyota's, Kia uses Hyundai's , Citroën
+            and DS use Peugeot's, and MINI and Rolls-Royce use BMW's. Required
+            for BMW hex codes and Mercedes-Benz truck codes
           example: Ford
         - name: lang
           in: query
@@ -144,6 +150,7 @@ paths:
                   manufacturerTitles: null
                   vagCode: null
                   failureType: null
+                  j1939: null
                   language: en
         '401':
           description: Your request was not authorized, or your API Key was invalid
