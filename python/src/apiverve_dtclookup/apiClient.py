@@ -24,7 +24,7 @@ class ValidationError(DtclookupAPIClientError):
 class DtclookupAPIClient:
     # Validation rules for parameters (generated from schema)
     VALIDATION_RULES = {
-        "code": {"type": "string", "required": True, "maxLength": 10},
+        "code": {"type": "string", "required": True, "maxLength": 64},
         "make": {"type": "string", "required": False, "maxLength": 40},
         "lang": {"type": "string", "required": False, "default": "en"}
     }
