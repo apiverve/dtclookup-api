@@ -95,6 +95,15 @@ namespace APIVerve.API.DTCLookup
         [JsonProperty("availableMakes")]
         public object AvailableMakes { get; set; }
 
+        [JsonProperty("manufacturerTitles")]
+        public object ManufacturerTitles { get; set; }
+
+        [JsonProperty("vagCode")]
+        public object VagCode { get; set; }
+
+        [JsonProperty("failureType")]
+        public object FailureType { get; set; }
+
         [JsonProperty("language")]
         public string Language { get; set; }
     }

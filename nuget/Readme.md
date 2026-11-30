@@ -1,7 +1,7 @@
 DTC Lookup API
 ============
 
-DTC Lookup explains OBD-II diagnostic trouble codes such as P0301 or U0100. It returns the code's system and standard title, which warning light it turns on, and on paid plans the full description, likely causes ranked by likelihood, symptoms, repair difficulty, estimated cost and labor hours, and related codes. Carmaker-specific codes are covered for 32 makes.
+DTC Lookup explains OBD-II diagnostic trouble codes such as P0301 or U0100. It returns the code's system and standard title, which warning light it turns on, and on paid plans the full description, likely causes ranked by likelihood, symptoms, repair difficulty, estimated cost and labor hours, and related codes. Carmaker codes are covered for 34 makes, plus VW Group 5-digit VCDS codes such as 00532.
 
 
 [![NuGet version](https://img.shields.io/nuget/v/APIVerve.API.DTCLookup.svg)](https://www.nuget.org/packages/APIVerve.API.DTCLookup)
@@ -451,6 +451,9 @@ using (var apiClient = new DTCLookupAPIClient("[YOUR_API_KEY]"))
     "make": null,
     "manufacturer": null,
     "availableMakes": null,
+    "manufacturerTitles": null,
+    "vagCode": null,
+    "failureType": null,
     "language": "en"
   }
 }
