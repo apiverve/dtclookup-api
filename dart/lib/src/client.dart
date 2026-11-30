@@ -49,8 +49,8 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/dtclookup?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [code] (required) - The OBD-II trouble code: P, B, C or U followed by four characters, for example P0301, U0100 or P2BAC. A VAG (VW, Audi, SEAT, Skoda) 5-digit code in the OBD-II ranges is also accepted, for example 16684 for P0300 [maxLength: 10]
-/// * [make] - The vehicle make, for carmaker-specific codes, for example Ford, Chevrolet, Audi or Lexus. Brands that share a code list answer from it, so Audi, SEAT and Skoda use the Volkswagen list and Lexus uses Toyota's [maxLength: 40]
+/// * [code] (required) - The OBD-II trouble code: P, B, C or U followed by four characters, for example P0301, U0100 or P2BAC. A VAG (VW, Audi, SEAT, Skoda, Cupra) 5-digit code is also accepted, for example 00532, or 16684 for P0300, and so are a BMW hex fault code such as 2A82 or 480A14 (with make=BMW, MINI or Rolls-Royce) a Porsche control-unit code such as 00C102 (with make=Porsche), a Mercedes-Benz truck code such as 4642 (with make=Mercedes-Benz Trucks), a Tesla alert id such as BMS_a001, and a J1939 fault as SPN 110 FMI 0, 110-0, 110/0 or SPN 110. A 2-digit UDS failure type may follow the code, for example P0420-13 [maxLength: 64]
+/// * [make] - The vehicle make, for carmaker-specific codes, for example Ford, Chevrolet, Toyota, Hyundai, BYD, Porsche, Peugeot or Land Rover. Brands that share a code list answer from it, so Audi, SEAT and Skoda use the Volkswagen list , Lexus uses Toyota's, Kia uses Hyundai's , Citroën and DS use Peugeot's, MINI and Rolls-Royce use BMW's, Dacia uses Renault's, Lynk & Co uses Geely's, and Roewe and Maxus use MG's. Required for BMW hex codes, Porsche control-unit codes and Mercedes-Benz truck codes [maxLength: 40]
 /// * [lang] - Language of the title, description, causes and symptoms of generic codes
 class DtclookupClient {
   final String apiKey;
@@ -59,7 +59,7 @@ class DtclookupClient {
 
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
-    'code': ValidationRule(type: 'string', required: true, maxLength: 10),
+    'code': ValidationRule(type: 'string', required: true, maxLength: 64),
     'make': ValidationRule(type: 'string', required: false, maxLength: 40),
     'lang': ValidationRule(type: 'string', required: false),
   };

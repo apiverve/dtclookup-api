@@ -77,6 +77,10 @@ class DtclookupData {
   dynamic make;
   dynamic manufacturer;
   dynamic availableMakes;
+  dynamic manufacturerTitles;
+  dynamic vagCode;
+  dynamic failureType;
+  dynamic j1939;
   String? language;
 
   DtclookupData({
@@ -101,6 +105,10 @@ class DtclookupData {
     this.make,
     this.manufacturer,
     this.availableMakes,
+    this.manufacturerTitles,
+    this.vagCode,
+    this.failureType,
+    this.j1939,
     this.language,
   });
 
@@ -126,6 +134,10 @@ class DtclookupData {
       make: json['make'],
       manufacturer: json['manufacturer'],
       availableMakes: json['availableMakes'],
+      manufacturerTitles: json['manufacturerTitles'],
+      vagCode: json['vagCode'],
+      failureType: json['failureType'],
+      j1939: json['j1939'],
       language: json['language'],
     );
 }

@@ -1,6 +1,6 @@
 # DTC Lookup API - Dart/Flutter Client
 
-DTC Lookup explains OBD-II diagnostic trouble codes such as P0301 or U0100. It returns the code's system and standard title, which warning light it turns on, and on paid plans the full description, likely causes ranked by likelihood, symptoms, repair difficulty, estimated cost and labor hours, and related codes. Carmaker-specific codes are covered for 32 makes.
+DTC Lookup explains OBD-II diagnostic trouble codes such as P0301 or U0100. It returns the code's system and standard title, which warning light it turns on, and on paid plans the full description, likely causes ranked by likelihood, symptoms, repair difficulty, estimated cost and labor hours, and related codes. Carmaker codes are covered for 34 makes, plus VW Group 5-digit VCDS codes such as 00532.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_dtclookup.svg)](https://pub.dev/packages/apiverve_dtclookup)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_dtclookup: ^1.2.6
+  apiverve_dtclookup: ^1.2.7
 ```
 
 Then run:
@@ -121,6 +121,10 @@ void main() async {
     "make": null,
     "manufacturer": null,
     "availableMakes": null,
+    "manufacturerTitles": null,
+    "vagCode": null,
+    "failureType": null,
+    "j1939": null,
     "language": "en"
   }
 }
