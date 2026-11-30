@@ -6,7 +6,8 @@ info:
     It returns the code's system and standard title, which warning light it
     turns on, and on paid plans the full description, likely causes ranked by
     likelihood, symptoms, repair difficulty, estimated cost and labor hours, and
-    related codes. Carmaker-specific codes are covered for 32 makes.
+    related codes. Carmaker codes are covered for 34 makes, plus VW Group
+    5-digit VCDS codes such as 00532.
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -24,7 +25,8 @@ paths:
       summary: DTC Lookup
       description: >-
         Get the meaning, causes, symptoms and repair estimate for one OBD-II
-        diagnostic trouble code
+        diagnostic trouble code, or the title of a Volkswagen Group 5-digit
+        fault code
       operationId: dtclookup
       parameters:
         - name: code
@@ -34,9 +36,9 @@ paths:
           required: true
           description: >-
             The OBD-II trouble code: P, B, C or U followed by four characters,
-            for example P0301, U0100 or P2BAC. A VAG (VW, Audi, SEAT, Skoda)
-            5-digit code in the OBD-II ranges is also accepted, for example
-            16684 for P0300
+            for example P0301, U0100 or P2BAC. A VAG (VW, Audi, SEAT, Skoda,
+            Cupra) 5-digit code is also accepted, for example 00532, or 16684
+            for P0300
           example: P0301
         - name: make
           in: query

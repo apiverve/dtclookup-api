@@ -1,6 +1,6 @@
 # [DTC Lookup API](https://apiverve.com/marketplace/dtclookup?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-DTC Lookup explains OBD-II diagnostic trouble codes such as P0301 or U0100. It returns the code&#x27;s system and standard title, which warning light it turns on, and on paid plans the full description, likely causes ranked by likelihood, symptoms, repair difficulty, estimated cost and labor hours, and related codes. Carmaker-specific codes are covered for 32 makes.
+DTC Lookup explains OBD-II diagnostic trouble codes such as P0301 or U0100. It returns the code&#x27;s system and standard title, which warning light it turns on, and on paid plans the full description, likely causes ranked by likelihood, symptoms, repair difficulty, estimated cost and labor hours, and related codes. Carmaker codes are covered for 34 makes, plus VW Group 5-digit VCDS codes such as 00532.
 
 The DTC Lookup API provides a simple, reliable way to integrate dtc lookup functionality into your applications. Built for developers who need production-ready dtc lookup capabilities without the complexity of building from scratch.
 
