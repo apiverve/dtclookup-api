@@ -280,6 +280,9 @@ A real response from the DTC Lookup API:
     "make": null,
     "manufacturer": null,
     "availableMakes": null,
+    "manufacturerTitles": null,
+    "vagCode": null,
+    "failureType": null,
     "language": "en"
   }
 }
