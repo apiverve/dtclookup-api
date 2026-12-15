@@ -6,9 +6,9 @@ info:
     It returns the code's system and standard title, which warning light it
     turns on, and on paid plans the full description, likely causes ranked by
     likelihood, symptoms, repair difficulty, estimated cost and labor hours, and
-    related codes. Carmaker codes cover 57 makes such as Toyota, Hyundai, BYD
-    and Porsche, plus VW 5-digit VCDS codes (00532), BMW hex codes (2A82), Tesla
-    alerts and J1939 truck faults (SPN 110 FMI 0).
+    related codes. Carmaker codes cover 73 car, truck, bus and motorcycle makes,
+    plus VW 5-digit VCDS codes (00532), BMW hex codes (2A82), Tesla alerts and
+    J1939 truck faults (SPN 110 FMI 0).
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -45,9 +45,14 @@ paths:
             (with make=BMW, MINI or Rolls-Royce) a Porsche control-unit code
             such as 00C102 (with make=Porsche), a Mercedes-Benz truck code such
             as 4642 (with make=Mercedes-Benz Trucks), a Tesla alert id such as
-            BMS_a001, and a J1939 fault as SPN 110 FMI 0, 110-0, 110/0 or SPN
-            110. A 2-digit UDS failure type may follow the code, for example
-            P0420-13
+            BMS_a001, a Renault DF number such as DF001 (with make=Renault), a
+            PSA hex code such as 7150 (with make=Peugeot, Citroën or DS), a
+            truck or bus code in its maker's format such as 03813 (MAN), 0111
+            (Iveco), EMS 53 (Scania), MID 128 PID 84 (Volvo or Renault Trucks)
+            or BS 1234 (Daimler Buses), a motorcycle service code such as 1-1
+            (Honda Motorcycles) or C11 (Suzuki Motorcycles), and a J1939 fault
+            as SPN 110 FMI 0, 110-0, 110/0 or SPN 110. A 2-digit UDS failure
+            type may follow the code, for example P0420-13
           example: P0301
         - name: make
           in: query
@@ -60,9 +65,14 @@ paths:
             Brands that share a code list answer from it, so Audi, SEAT and
             Skoda use the Volkswagen list , Lexus uses Toyota's, Kia uses
             Hyundai's , Citroën and DS use Peugeot's, MINI and Rolls-Royce use
-            BMW's, Dacia uses Renault's, Lynk & Co uses Geely's, and Roewe and
-            Maxus use MG's. Required for BMW hex codes, Porsche control-unit
-            codes and Mercedes-Benz truck codes
+            BMW's, Dacia uses Renault's, Lynk & Co uses Geely's, Roewe and Maxus
+            use MG's, Lancia uses Fiat's, Vauxhall is Opel, and Renault Trucks
+            and Volvo Trucks share theirs. Trucks, buses and motorcycles have
+            their own makes, for example MAN, Scania, Volvo Trucks, Daimler
+            Buses (or Setra), Honda Motorcycles and Yamaha. Required for BMW hex
+            codes, Porsche control-unit codes, Mercedes-Benz truck codes,
+            Renault DF numbers, PSA hex codes and the truck, bus and motorcycle
+            formats
           example: Ford
         - name: lang
           in: query
