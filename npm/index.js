@@ -30,7 +30,7 @@ class dtclookupWrapper {
         this.baseURL = 'https://api.apiverve.com/v1/dtclookup';
 
         // Validation rules for parameters (generated from schema)
-        this.validationRules = {"code":{"type":"string","required":true,"maxLength":10},"make":{"type":"string","required":false,"maxLength":40},"lang":{"type":"string","required":false,"default":"en"}};
+        this.validationRules = {"code":{"type":"string","required":true,"maxLength":64},"make":{"type":"string","required":false,"maxLength":40},"lang":{"type":"string","required":false,"default":"en"}};
     }
 
     /**

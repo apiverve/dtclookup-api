@@ -46,6 +46,10 @@ declare module '@apiverve/dtclookup' {
       make:                null;
       manufacturer:        null;
       availableMakes:      null;
+      manufacturerTitles:  null;
+      vagCode:             null;
+      failureType:         null;
+      j1939:               null;
       language:            null | string;
   }
   
