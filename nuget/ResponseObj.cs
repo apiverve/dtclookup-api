@@ -104,6 +104,9 @@ namespace APIVerve.API.DTCLookup
         [JsonProperty("failureType")]
         public object FailureType { get; set; }
 
+        [JsonProperty("j1939")]
+        public object J1939 { get; set; }
+
         [JsonProperty("language")]
         public string Language { get; set; }
     }
